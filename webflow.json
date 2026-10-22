@@ -1,0 +1,10 @@
+{
+  "siteId": "67b5a789d4287a9e92d81b21",
+  "library": {
+    "name": "Raze Finance Components",
+    "components": ["./src/**/*.webflow.@(js|jsx|mjs|ts|tsx)"],
+    "globals": "/Users/michele/Documents/components/raze-components/src/globals.css",
+    "id": "raze-components",
+    "description": "Custom React components for Raze Finance"
+  }
+}

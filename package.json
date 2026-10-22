@@ -1,0 +1,31 @@
+{
+  "name": "raze-components",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Raze Finance: Webflow code components, prototype and wireframe",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "prototype": "python3 serve.py 5181 design",
+    "wireframe": "python3 serve.py 5180 wireframe"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "@webflow/data-types": "^2.0.0",
+    "@webflow/react": "^2.0.0",
+    "@webflow/webflow-cli": "^2.1.1",
+    "oxlint": "^1.69.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.0"
+  }
+}

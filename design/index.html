@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raze Finance: homepage prototype</title>
+<!-- Phase 3 prototype. Load the client's fonts here. -->
+<script>
+  // ?static shows the page with all motion off; set before paint so nothing flashes.
+  if (location.search.indexOf('static') > -1) document.documentElement.classList.add('static');
+  else document.documentElement.classList.add('js');
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!--
+  Build the approved wireframe here, section by section.
+  - Every value comes from the tokens at the top of styles.css (they become Webflow variables).
+  - Scroll reveal: add data-reveal to a block.
+  - Options: alternatives share data-vg="group", each has data-v="id" and data-v-label="A: ...",
+    one has data-v-default, the others are hidden. Keep rejected originals as "(kept as backup)".
+-->
+
+<!-- 1 HERO: example of an options group -->
+<section class="section" data-vg="hero" data-v="a" data-v-label="A: First idea" data-v-default>
+  <div class="container">
+    <h1 class="h1" data-reveal>Hero option A</h1>
+  </div>
+</section>
+<section class="section" data-vg="hero" data-v="b" data-v-label="B: Second idea" hidden>
+  <div class="container">
+    <h1 class="h1" data-reveal>Hero option B</h1>
+  </div>
+</section>
+
+<!-- review tool: lets the user switch between options. Not part of the design. -->
+<div class="review" hidden>
+  <button class="review__toggle" aria-expanded="true">Options</button>
+  <div class="review__body"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/*
+ * Raze Finance code components: shared CSS, injected by Webflow into every component.
+ *
+ * Variables: each --raze-* reads the matching Webflow variable first (page-level
+ * custom properties reach inside the Shadow DOM), so the site's Variables panel stays the
+ * single source of truth. The value after the comma is only a fallback for the local
+ * preview and mirrors design-system.md. `:host` is needed because `:root` does not match
+ * inside a Shadow DOM.
+ *
+ * Webflow names variables --_<collection>---<name>, e.g. a "Ink" variable in a "Colours"
+ * collection is --_colours---ink. Check the real names in the published site CSS.
+ */
+:root,
+:host {
+  /* Colours */
+  /* --raze-ink: var(--_colours---ink, #000000); */
+
+  /* Fonts */
+  /* --raze-font-body: var(--_typography---font-body, 'Font Name'), system-ui, sans-serif; */
+
+  /* Sizes, spacing, radius */
+}
+
+/* Tablet mode (local preview fallback only; on the site Webflow's modes win) */
+@media screen and (max-width: 991px) {
+  :root,
+  :host {
+  }
+}
+
+/* Mobile mode */
+@media screen and (max-width: 479px) {
+  :root,
+  :host {
+  }
+}
+
+.raze-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

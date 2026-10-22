@@ -1,0 +1,7 @@
+/* Local preview page only, not shipped to Webflow. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; min-width: 320px; min-height: 100vh; }
