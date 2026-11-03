@@ -77,6 +77,7 @@ Why things are the way they are. Read before proposing changes to anything appro
   - 2026-10-22: client wording change applied (not published) to the "more than just a platform" paragraph on Home (`ba2f9a15-4e10-49ce-e387-e46ac0169619`) and About us (`8ddbd1e9-9cff-39fb-017e-fbcadfb96db8`): now "We’re more than just a finance broker, ... At Raze, we bridge the gap...". Other "Raze Finance" mentions (RAZE FINANCE tag on Businesses and Partners, footer, privacy page) were NOT changed: scope to confirm with the client. BRAND.md calls Raze an introducer, not a broker: check the client is happy with "broker".
   - 2026-10-22: mobile portrait (479px and below) card spread, existing classes edited at that breakpoint only: `hero_UI-2` left 14% bottom 70%; `hero_UI-3` left 52% bottom 50%; `hero_UI-4` left 20% top 62%, width 140px, height auto, z-index 3. Worked out from the CSS, not seen on screen: check at 360 and 414px. Tablet and mobile landscape untouched.
   - Open: hero headline "perfect match" wording (client wants it changed): suggested "funding that fits", awaiting the user's choice.
+  - 2026-11-03: **Navbar was missing from Home** (page `67b5a789d4287a9e92d81b39`, last edited 2026-11-02 16:19; cause not visible through the MCP, so unknown who or what removed it). Businesses, About us and Contact us still had it. Re-inserted one `Navbar` instance (`f0d42c1e-0905-ff81-1fdf-14f1815f18c5`) as the first child of the Home body (new element `cd4e2827-8ddf-d1ba-ebb1-594bbc17aef1`). Not published. Position and look to be checked in the Designer against the other pages. Partners, Privacy Policy, 404 and Password pages were not checked.
 
 ## 8. Motion
 
@@ -86,6 +87,7 @@ Why things are the way they are. Read before proposing changes to anything appro
 - {{scope, sitemap approval, templates approved, CMS, migration, redirects}}
 
 ## Still open
+- Navbar re-added to Home on 2026-11-03: check it sits correctly over the hero in the Designer, and check Partners, Privacy Policy, 404 and Password for a missing Navbar too.
 - Hero stats: check the three new cards and the hover tilt in Preview at desktop, tablet and 360px. BRAND.md and the tone skill still list the old proof points (119 businesses, £100m+, 250+ partners, 1,000+ connections): update them and the Webflow skill once the new figures are confirmed and published.
 - Hero headline: replace "perfect match" (user to choose wording).
 - Rename "Base collection" to `Colours` by hand in the Variables panel.
