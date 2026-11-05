@@ -78,6 +78,17 @@ Why things are the way they are. Read before proposing changes to anything appro
   - 2026-10-22: mobile portrait (479px and below) card spread, existing classes edited at that breakpoint only: `hero_UI-2` left 14% bottom 70%; `hero_UI-3` left 52% bottom 50%; `hero_UI-4` left 20% top 62%, width 140px, height auto, z-index 3. Worked out from the CSS, not seen on screen: check at 360 and 414px. Tablet and mobile landscape untouched.
   - Open: hero headline "perfect match" wording (client wants it changed): suggested "funding that fits", awaiting the user's choice.
   - 2026-11-03: **Navbar was missing from Home** (page `67b5a789d4287a9e92d81b39`, last edited 2026-11-02 16:19; cause not visible through the MCP, so unknown who or what removed it). Businesses, About us and Contact us still had it. Re-inserted one `Navbar` instance (`f0d42c1e-0905-ff81-1fdf-14f1815f18c5`) as the first child of the Home body (new element `cd4e2827-8ddf-d1ba-ebb1-594bbc17aef1`). Not published. Position and look to be checked in the Designer against the other pages. Partners, Privacy Policy, 404 and Password pages were not checked.
+  - 2026-11-05: **Em dash sweep, whole site (not published).** Searched every page (all 10, including draft Style guide and the Testimonials template), page titles and SEO descriptions, all 12 component definitions and all 16 Testimonials CMS items. Em dashes were only in two client quotes (M2M Direct, Billy Evans). Fixed in the `Testimonials` component only (`4e13e9c4-0ee3-6e07-30c0-292c474bb029`, both slides of each quote): "financial milestone—it was" became "financial milestone, it was", and "no jargon—just smart" became "no jargon: just smart".
+    - CMS left untouched on purpose: the user said not to change anything in the Testimonials CMS. Five items were edited briefly and then restored to their exact original text the same day, so the em dashes in items `6989cacde39ef9de01dddf1b` and `6989cbf8f3f0b2972d8ac8cf` and the spaced en dashes in three names (Mike Battle, Stefy Calape) are still there. Only their "last updated" date changed.
+  - 2026-11-05: **Equity and investor wording removed (user approved each change; not published).** Pages and components only; CMS not touched (user rule). Sat Bhandal's profile on About us kept as is ("mezzanine and equity finance", two mentions of "investors"), because there it means real estate lending. Changes:
+    - Home intro (`276247fb-a253-14b5-8af3-ef8e912cb501`) and Businesses intro (`a6dff4af-3e22-0440-ea42-d27dd035ad21`): "investor partners" became "funding partners".
+    - Businesses service heading: "Lender & Investor Introductions" became "Lender Introductions".
+    - Partners intro: "advisors, lenders, and investors" became "advisors and lenders".
+    - About us team bios exist twice: desktop section `section_layout423` (`f2ce21df-6dee-f9a8-c752-f303daf74a0d`) and a separate mobile-only section `section_layout423-mob` (`33af4d09-54a3-7790-1e7b-957224dda073`). Any bio edit must be made in both.
+    - About us, both copies of each bio: Alex's network is now "entrepreneurs and industry leaders"; John's sectors are now "most notably Business Services" (Private Equity removed).
+    - `FAQs` component (`7c1dad87-46a0-a631-5baf-52728aa777d7`, on 4 pages): "Should I raise debt or equity?" rewritten as "What type of finance is right for my business?" with the same layout (intro plus bold Control, Cost, Risk, Business stage points), all written without equity. Rejected option: deleting the FAQ.
+    - Left on purpose (user decision): "investment opportunities" in the Partners intro, and "investment partners" / "investment opportunities" in the Businesses and Partners SEO descriptions.
+    - How to edit text safely: set_text on a paragraph replaces everything inside it (bold, line breaks), so edit the individual String node instead. set_text on a Block (div) fails.
 
 ## 8. Motion
 
@@ -87,6 +98,8 @@ Why things are the way they are. Read before proposing changes to anything appro
 - {{scope, sitemap approval, templates approved, CMS, migration, redirects}}
 
 ## Still open
+- Equity and investor wording changes of 2026-11-05 are not live until the site is published. BRAND.md (and the Webflow tone skill) still describe Raze as raising "debt, equity or alternative finance" and list investors in the Partners audience: confirm whether to update them.
+- Em dash fix of 2026-11-05 in the Testimonials component is not live until the site is published. Testimonials CMS still has em dashes (user chose to leave the CMS alone).
 - Navbar re-added to Home on 2026-11-03: check it sits correctly over the hero in the Designer, and check Partners, Privacy Policy, 404 and Password for a missing Navbar too.
 - Hero stats: check the three new cards and the hover tilt in Preview at desktop, tablet and 360px. BRAND.md and the tone skill still list the old proof points (119 businesses, £100m+, 250+ partners, 1,000+ connections): update them and the Webflow skill once the new figures are confirmed and published.
 - Hero headline: replace "perfect match" (user to choose wording).
