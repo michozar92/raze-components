@@ -24,6 +24,19 @@ The step-by-step process for a new project is in `PLAYBOOK.md` (same folder as t
 - Write for the next agent who knows nothing: IDs of pages and components, names of new classes, and anything that did not work and why.
 - **Keep it light by archiving, never deleting.** When the file passes about 400 lines, or at the end of a phase, offer to move the dated entries for finished work to `PROJECT-HISTORY-ARCHIVE.md` in the same folder. Leave a two or three line summary of each archived phase in the main file, plus any decision that still governs later work. Never archive "Still open". Ask the user before archiving. Do not read the archive unless you need the reasoning behind an old decision.
 
+## 2c. How we build (every session, every section, every page)
+Always this order, even for a small addition months into a project. Don't skip a step because the work looks quick.
+1. **Check what exists first.** Read the client's `PROJECT-HISTORY.md` and `design-system.md`, and list the site's components, classes and variables in Webflow. If an existing section component fits, reuse it.
+2. **Localhost first, never design in Webflow.** New or changed design goes into the local prototype (`design/`, localhost:5181), or the wireframe (`wireframe/`, localhost:5180) when structure or copy is still open.
+3. **Options to choose from.** Where there's a real choice, show about three variations side by side with the Options switcher. For a redesign, keep the current version as one of them.
+4. **Wait for approval.** Nothing goes to Webflow until the user picks and approves. Log the choice in `PROJECT-HISTORY.md`.
+5. **Build in Webflow with the site's own system:** its variables, its existing classes (Client-First utilities first, then existing custom classes), its basic components. New classes or variables only when nothing fits, and say which.
+6. **Reusable means component.** Every section, and every piece that repeats (cards, rows, tiles), becomes a native component with properties, reused as an instance wherever it appears again (see section 5).
+7. **Record it.** Update `design-system.md` (new components, classes) and add a dated entry to `PROJECT-HISTORY.md`.
+8. **Never publish** unless the user asks.
+
+The full detail for each step is in `PLAYBOOK.md` (phases 2, 3, 7 and 10).
+
 ## 3. Which tool first
 1. **Webflow MCP first.** Build natively in Webflow through the MCP: variables, classes, elements, native components with props, interactions.
 2. **React code components second.** Only when native Webflow can't do it cleanly (complex state, timed or data-driven animation). Say why native isn't enough before building one. They live in the client folder's `src/` and ship with DevLink.
@@ -35,6 +48,9 @@ The step-by-step process for a new project is in `PLAYBOOK.md` (same folder as t
 - Each client's own brand rules (colours, motifs, shapes, what is rationed) live in that client's `CLAUDE.md`, never here.
 
 ## 5. Components
+- **Reuse, never rebuild.** Any section or piece that appears (or could appear) more than once is a native Webflow component. When it repeats, on the same page or another page, drag in an instance of the existing component and change its properties. **Never build a repeated section from scratch or copy-paste its elements.** Before building any section, check the component list in Webflow and `design-system.md` for one that fits.
+- If an existing component is close but not quite right, prefer adding a property (e.g. a Boolean to show or hide a button) or a variant over making a near-copy. Say what you changed.
+- **Use component variants where they make building easier** (e.g. light / dark background, image left / right, with or without button), so the user picks a variant instead of restyling. Exception below: hover effects that target `is-` combo classes.
 - **Every component has properties wherever Webflow allows it:** buttons, links, pills, cards and sections. Every visible text, link, image alt text and setting is a property with the approved copy as its default, grouped as Content, Links, Images, Settings. The only exception is a link inline inside a sentence.
 - Build a small set of **basic components** first (buttons, arrow links, pills, stats, ...) and reuse them everywhere instead of styling by hand.
 - **Every section is a native Webflow component** with properties. Nested instances (a button inside a section) are bound to the section's own properties.
