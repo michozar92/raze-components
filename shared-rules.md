@@ -81,6 +81,7 @@ The full detail for each step is in the playbooks: `new-clients/PLAYBOOK.md` (ph
 ## 8. Changing approved work
 - **Options before replacing.** When redesigning a section, keep the current version and offer about three alternatives side by side in the local prototype (localhost), not in Webflow. Only remove the original once the user picks.
 - A client's suggestion is not automatically a brief: say what you agree with, what conflicts with approved work, and let the user decide.
+- **Once a page is approved in localhost and built in Webflow, the source of truth switches.** Make further amendments to that page in Webflow, not localhost, unless the user specifically asks for a localhost change.
 
 ## 9. Files, GitHub and secrets
 - **One folder per client** at `~/Documents/components/<client>-components/`, holding everything for that client: rules, brand, design system, history, wireframe, prototype, code components, custom code copies.
