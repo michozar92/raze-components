@@ -1,6 +1,6 @@
 # Raze Finance: everything lives in this one folder
 
-Agency rules (apply to every client): @shared-rules.md (a copy of `new-client-setup/agency-rules.md`, kept here so this repo works on any computer). Process: `~/Documents/components/new-client-setup/PLAYBOOK.md`. **Where this file and the agency rules differ, this file wins.**
+Agency rules (apply to every client): @shared-rules.md (a copy of `new-client-setup/agency-rules.md`, kept here so this repo works on any computer). Process: `~/Documents/components/new-client-setup/existing-clients/PLAYBOOK.md` (existing Webflow site). Phase numbers in `PROJECT-HISTORY.md` entries before 1 Dec 2026 refer to the old single playbook (now `new-clients/PLAYBOOK.md`). Webflow tips: `~/Documents/components/new-client-setup/shared/webflow-field-notes.md`. **Where this file and the agency rules differ, this file wins.**
 
 - Client: Raze Finance. Current site: https://www.raze-finance.com (live, already built).
 - Webflow site: Raze Finance, ID `67b5a789d4287a9e92d81b21`. Staging: https://raze-finance.webflow.io (confirmed 2026-10-22) (not published yet).
@@ -8,8 +8,7 @@ Agency rules (apply to every client): @shared-rules.md (a copy of `new-client-se
 - Brand brief and tone of voice: **`BRAND.md`**. Read it before writing any copy.
 - Design system (variables, classes, components): **`design-system.md`**. Read it before building or styling anything.
 - Decisions, approvals and open items: **`PROJECT-HISTORY.md`**. Read it at the start of every session and before changing anything approved. **Update it after each completed piece of work** with a dated entry (what was built or decided, why, what is still a placeholder). When it passes about 400 lines, offer to archive finished phases to `PROJECT-HISTORY-ARCHIVE.md` (ask first; keep a short summary and any still-binding decisions in the main file; never move "Still open"). Don't read the archive unless you need the reasoning behind an old decision.
-- Pages beyond the homepage: **`sitemap.md`** (sitemap, templates, CMS, redirects).
-- Wireframe: `wireframe/` (`npm run wireframe`, http://localhost:5180). Prototype: `design/` (`npm run prototype`, http://localhost:5181).
+- No wireframe or sitemap: pages and structure come from the live site. Prototype for new or changed design: `design/` (`npm run prototype`, http://localhost:5181).
 - Webflow Agent Instructions record: `webflow-agent-instructions.md`. Site custom code copies: `webflow-custom-code/`.
 
 ## Current phase
@@ -20,8 +19,7 @@ Phase 1 reverse brand brief (BRAND.md) approved 2026-10-22. Phase 4 design-syste
 |---|---|
 | `CLAUDE.md`, `shared-rules.md` | Client rules, agency rules copy |
 | `BRAND.md`, `design-system.md`, `PROJECT-HISTORY.md` | Brand brief, design system, decisions |
-| `sitemap.md` | Rest of the site: audit, sitemap, templates, CMS collections, redirects (phase 10) |
-| `wireframe/`, `design/`, `serve.py` | Wireframe and prototype (static, served by `serve.py`) |
+| `design/`, `serve.py` | Prototype for new or changed design (static, served by `serve.py`) |
 | `.claude/skills/` | `/raze-build-section`, `/raze-copy` |
 | `.claude/settings.json` | Permissions: edit freely, ask before publishing or deploying |
 | `src/` + Vite/TS config, `webflow.json` | React code components (library **Raze Finance Components**, CSS prefix `raze`) |
@@ -59,7 +57,7 @@ Each `--raze-*` reads the Webflow variable first, then a fallback for the local 
 |---|---|---|---|
 
 ## Workflow
-- Wireframe `npm run wireframe` (5180), prototype `npm run prototype` (5181), code components `npm run dev` (5173).
+- Prototype `npm run prototype` (5181), code components `npm run dev` (5173).
 - Code components: after changes `npx tsc -b` and `npx vite build`; check desktop and about 400px wide.
 - Deploy from this folder: `wfdeploy` (code components to Webflow, needs `.env`), `gitdeploy` (save to GitHub). Only when the user asks.
 

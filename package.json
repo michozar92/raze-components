@@ -3,14 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Raze Finance: Webflow code components, prototype and wireframe",
+  "description": "Raze Finance: Webflow code components and prototype",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "prototype": "python3 serve.py 5181 design",
-    "wireframe": "python3 serve.py 5180 wireframe"
+    "prototype": "python3 serve.py 5181 design"
   },
   "dependencies": {
     "react": "^19.2.7",

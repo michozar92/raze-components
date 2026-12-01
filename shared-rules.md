@@ -3,7 +3,11 @@
 
 The rules for every CreativeFolks Webflow project, whichever client. Each client folder has its own `CLAUDE.md` with that client's brand, copy and section rules. **Where the client file and this file differ, the client file wins.**
 
-The step-by-step process for a new project is in `PLAYBOOK.md` (same folder as this file). Follow it phase by phase.
+The step-by-step process depends on the kind of project (both in the same repo as this file, `new-client-setup/`). Follow it phase by phase:
+- **New client** (we design and build the site from scratch): `new-clients/PLAYBOOK.md`.
+- **Existing client** (the site already exists in Webflow): `existing-clients/PLAYBOOK.md`. No wireframe, sitemap or Webflow foundations; everything is read from the live site.
+
+Webflow quirks and code component patterns from past projects: `shared/webflow-field-notes.md`.
 
 ---
 
@@ -27,7 +31,7 @@ The step-by-step process for a new project is in `PLAYBOOK.md` (same folder as t
 ## 2c. How we build (every session, every section, every page)
 Always this order, even for a small addition months into a project. Don't skip a step because the work looks quick.
 1. **Check what exists first.** Read the client's `PROJECT-HISTORY.md` and `design-system.md`, and list the site's components, classes and variables in Webflow. If an existing section component fits, reuse it.
-2. **Localhost first, never design in Webflow.** New or changed design goes into the local prototype (`design/`, localhost:5181), or the wireframe (`wireframe/`, localhost:5180) when structure or copy is still open.
+2. **Localhost first, never design in Webflow.** New or changed design goes into the local prototype (`design/`, localhost:5181), or, for new clients, the wireframe (`wireframe/`, localhost:5180) when structure or copy is still open. For an existing site, the prototype uses the site's own variables so it matches the live site.
 3. **Options to choose from.** Where there's a real choice, show about three variations side by side with the Options switcher. For a redesign, keep the current version as one of them.
 4. **Wait for approval.** Nothing goes to Webflow until the user picks and approves. Log the choice in `PROJECT-HISTORY.md`.
 5. **Build in Webflow with the site's own system:** its variables, its existing classes (Client-First utilities first, then existing custom classes), its basic components. New classes or variables only when nothing fits, and say which.
@@ -35,7 +39,7 @@ Always this order, even for a small addition months into a project. Don't skip a
 7. **Record it.** Update `design-system.md` (new components, classes) and add a dated entry to `PROJECT-HISTORY.md`.
 8. **Never publish** unless the user asks.
 
-The full detail for each step is in `PLAYBOOK.md` (phases 2, 3, 7 and 10).
+The full detail for each step is in the playbooks: `new-clients/PLAYBOOK.md` (phases 2, 3, 7 and 10) and `existing-clients/PLAYBOOK.md` (phase 4).
 
 ## 3. Which tool first
 1. **Webflow MCP first.** Build natively in Webflow through the MCP: variables, classes, elements, native components with props, interactions.
