@@ -21,12 +21,13 @@ Webflow quirks and code component patterns from past projects: `shared/webflow-f
 - When you genuinely can't decide something from the brief, the files or a sensible default, ask. Otherwise pick the sensible default and say what you picked.
 - Never claim something works if you couldn't check it. Say what you tested, and what the user needs to check in the Designer, Preview or staging.
 
-## 2b. Project history (every client)
-- Every client folder has a `PROJECT-HISTORY.md`. **Read it at the start of every session**, before changing anything approved, and say in one line what is still open.
-- **Update it as you build, not at the end.** After each completed piece of work (a section, a template, a page, a component, a decision, an approval, a rejected option), add a short dated entry under the matching phase heading: what was built or decided, what was chosen and why, and what is still a placeholder. Use real dates, never "today" or "yesterday".
-- Keep the "Still open" list at the bottom current: add new placeholders and open questions, tick off or remove the ones that are done.
+## 2b. Project history and outstanding items (every client)
+- Every client folder has a `PROJECT-HISTORY.md` (what happened) and a `CONTENT-TODO.md` (what is still outstanding). **Read both at the start of every session**, before changing anything approved.
+- **Update the history as you build, not at the end.** After each completed piece of work (a section, a template, a page, a component, a decision, an approval, a rejected option), add a short dated entry under the matching phase heading: what was built or decided, what was chosen and why, and what is still a placeholder (also added to `CONTENT-TODO.md`). Use real dates, never "today" or "yesterday".
+- **Everything outstanding goes in `CONTENT-TODO.md`, not in the history.** Every client folder has one list of what is not finished: content and facts from the client, things still to check, decisions to make, technical follow-ups. Add an item the moment it comes up (a placeholder you wrote, something you could not check, a missing photo or link, a decision pending), with the date and exactly where it is. Tick items off with the date when done.
+- **Remind the user:** at the start of every session, and again before QA and before any publish, say in one line how many items are open and the most urgent ones. When the user asks to "check what's still missing", re-scan the site and files for placeholders, update the list and report it.
 - Write for the next agent who knows nothing: IDs of pages and components, names of new classes, and anything that did not work and why.
-- **Keep it light by archiving, never deleting.** When the file passes about 400 lines, or at the end of a phase, offer to move the dated entries for finished work to `PROJECT-HISTORY-ARCHIVE.md` in the same folder. Leave a two or three line summary of each archived phase in the main file, plus any decision that still governs later work. Never archive "Still open". Ask the user before archiving. Do not read the archive unless you need the reasoning behind an old decision.
+- **Keep the history light by archiving, never deleting.** When it passes about 400 lines, or at the end of a phase, offer to move the dated entries for finished work to `PROJECT-HISTORY-ARCHIVE.md` in the same folder. Leave a two or three line summary of each archived phase in the main file, plus any decision that still governs later work. Ask the user before archiving. Do not read the archive unless you need the reasoning behind an old decision.
 
 ## 2c. How we build (every session, every section, every page)
 Always this order, even for a small addition months into a project. Don't skip a step because the work looks quick.
@@ -36,7 +37,7 @@ Always this order, even for a small addition months into a project. Don't skip a
 4. **Wait for approval.** Nothing goes to Webflow until the user picks and approves. Log the choice in `PROJECT-HISTORY.md`.
 5. **Build in Webflow with the site's own system:** its variables, its existing classes (Client-First utilities first, then existing custom classes), its basic components. New classes or variables only when nothing fits, and say which.
 6. **Reusable means component.** Every section, and every piece that repeats (cards, rows, tiles), becomes a native component with properties, reused as an instance wherever it appears again (see section 5).
-7. **Record it.** Update `design-system.md` (new components, classes) and add a dated entry to `PROJECT-HISTORY.md`.
+7. **Record it.** Update `design-system.md` (new components, classes), add a dated entry to `PROJECT-HISTORY.md`, and add anything left unfinished (placeholders, checks, decisions) to `CONTENT-TODO.md`.
 8. **Never publish** unless the user asks.
 
 The full detail for each step is in the playbooks: `new-clients/PLAYBOOK.md` (phases 2, 3, 7 and 10) and `existing-clients/PLAYBOOK.md` (phase 4).
@@ -117,7 +118,7 @@ If any answer is no, push it further before showing it to the user.
 
 ## 6. Copy (every client)
 - **No em dashes (—) anywhere**, including in copy the client supplies. Use a full stop, comma or colon. The user has asked for this repeatedly.
-- **Never invent facts:** stats, quotes, names, job titles, results, dates. If something is needed and unknown, write an obvious placeholder and list it in the client's `PROJECT-HISTORY.md` "Still open" section and in your reply.
+- **Never invent facts:** stats, quotes, names, job titles, results, dates. If something is needed and unknown, write an obvious placeholder and list it in the client's `CONTENT-TODO.md` and in your reply.
 - Language and spelling follow the client's `BRAND.md` (default: British English).
 - Tone of voice comes from the client's `BRAND.md` and copy skill. Never carry one client's tone into another's project.
 

@@ -98,13 +98,4 @@ Why things are the way they are. Read before proposing changes to anything appro
 - {{scope, sitemap approval, templates approved, CMS, migration, redirects}}
 
 ## Still open
-- Equity and investor wording changes of 2026-11-05 are not live until the site is published. BRAND.md (and the Webflow tone skill) still describe Raze as raising "debt, equity or alternative finance" and list investors in the Partners audience: confirm whether to update them.
-- Em dash fix of 2026-11-05 in the Testimonials component is not live until the site is published. Testimonials CMS still has em dashes (user chose to leave the CMS alone).
-- Navbar re-added to Home on 2026-11-03: check it sits correctly over the hero in the Designer, and check Partners, Privacy Policy, 404 and Password for a missing Navbar too.
-- Hero stats: check the three new cards and the hover tilt in Preview at desktop, tablet and 360px. BRAND.md and the tone skill still list the old proof points (119 businesses, £100m+, 250+ partners, 1,000+ connections): update them and the Webflow skill once the new figures are confirmed and published.
-- Hero headline: replace "perfect match" (user to choose wording).
-- Rename "Base collection" to `Colours` by hand in the Variables panel.
-- Style guide page: user to review in the Designer; add buttons, cards, radii and spacing sections.
-- BRAND.md approval, and its open questions (founding year, legal entity, regulatory wording, proof point freshness, logo files, duplicate testimonials, Lorem ipsum in case studies, copyright year).
-- Brand material (logo files, guidelines, fonts) not supplied: BRAND.md will be derived from the live site and needs your corrections.
-- Run `npm install` and `npx webflow auth login --force` only if we ever need a code component.
+Everything outstanding (placeholders, missing facts and photos, checks, decisions, technical follow-ups) moved to **`CONTENT-TODO.md`** on 2 Dec 2026. Add new items there, not here.
