@@ -32,7 +32,7 @@ Webflow quirks and code component patterns from past projects: `shared/webflow-f
 Always this order, even for a small addition months into a project. Don't skip a step because the work looks quick.
 1. **Check what exists first.** Read the client's `PROJECT-HISTORY.md` and `design-system.md`, and list the site's components, classes and variables in Webflow. If an existing section component fits, reuse it.
 2. **Localhost first, never design in Webflow.** New or changed design goes into the local prototype (`design/`, localhost:5181), or, for new clients, the wireframe (`wireframe/`, localhost:5180) when structure or copy is still open. For an existing site, the prototype uses the site's own variables so it matches the live site.
-3. **Options to choose from.** Where there's a real choice, show about three variations side by side with the Options switcher. For a redesign, keep the current version as one of them.
+3. **Options to choose from.** Where there's a real choice, show about three genuinely different, agency-level options side by side with the Options switcher, each with its motion working on localhost (see 2d). For a redesign, keep the current version as one of them.
 4. **Wait for approval.** Nothing goes to Webflow until the user picks and approves. Log the choice in `PROJECT-HISTORY.md`.
 5. **Build in Webflow with the site's own system:** its variables, its existing classes (Client-First utilities first, then existing custom classes), its basic components. New classes or variables only when nothing fits, and say which.
 6. **Reusable means component.** Every section, and every piece that repeats (cards, rows, tiles), becomes a native component with properties, reused as an instance wherever it appears again (see section 5).
@@ -40,6 +40,55 @@ Always this order, even for a small addition months into a project. Don't skip a
 8. **Never publish** unless the user asks.
 
 The full detail for each step is in the playbooks: `new-clients/PLAYBOOK.md` (phases 2, 3, 7 and 10) and `existing-clients/PLAYBOOK.md` (phase 4).
+
+## 2d. Design standard: agency level, never template level
+**The bar.** Every design you show (a new page, a section, an option, a redesign) must look like a high-end Webflow site made by a top design agency: the kind featured on the Webflow Showcase, Made in Webflow or Awwwards. It should not look like a template, a theme, a generic "AI landing page" or a wireframe with colours added. If it would look at home in a cheap theme, it isn't finished. For an existing site, the live site is the floor, not the ceiling: match its system, and make every new page at least as good as the best page on the site.
+
+**Start from an idea.** Before designing a section, write one line about what it should make the visitor feel or notice, and design to that line. Put the idea in the option's label, e.g. `A: Big photo, story told in captions`.
+
+**Options are genuinely different ideas.** The roughly three options must differ in layout, composition, image treatment or interaction, not just in colour or spacing:
+- **A: Refined.** Sits naturally on the existing site, polished to the highest standard.
+- **B: Editorial.** Bolder scale, asymmetric layout, magazine feel.
+- **C: Unexpected.** One distinctive idea: a pinned scroll story, a horizontal gallery, an oversized number, a split screen, a cursor-led reveal.
+
+Never offer three versions of "centred heading, paragraph, three cards".
+
+**What high end looks like:**
+- **Type:** strong typographic hierarchy with real contrast in scale (large display headlines against calm, smaller body text). Short line lengths, and no lone words on the last line.
+- **Space:** generous, deliberate whitespace. The page is allowed to breathe.
+- **Composition:** editorial, often asymmetric grids. Overlapping or offset images, full-bleed moments and one clear focal point per section.
+- **Page rhythm:** vary the sections down a page (wide, narrow, dark, light, image-led, text-led). Never repeat the same pattern three sections in a row.
+- **Photography:** real photography, used big and cropped with intent. Avoid small boxed images and stock icons in circles.
+- **Craft details:** eyebrow labels, numbered items, fine dividers, captions, image masks and considered hover states.
+- **Restraint:** the accent colour is rationed, few elements per screen, and every element earns its place.
+
+**What to avoid (the generic look):**
+- everything centred;
+- identical card grids section after section;
+- an icon above every heading;
+- drop-shadow boxes;
+- gradient blobs and emoji;
+- everything the same size;
+- filler copy;
+- sections that all have the same height and weight.
+
+**Creative inside the brand system.** The ambition comes from composition, scale, cropping and motion. It never comes from off-brand colours, new fonts or raw values. The client's `CLAUDE.md` and `BRAND.md` still win.
+
+**Motion is part of the design, not an extra.** Every prototype on localhost shows its motion, so the user approves the design moving rather than as a flat page:
+- **Page load:** the hero enters in a short, choreographed sequence: headline lines stagger in, the image reveals through a mask or settles from a slight scale.
+- **Scroll:** content blocks reveal as they arrive (fade and rise, with children staggered). Each page also has at least one signature moment: a parallax image, a pinned or sticky section, a horizontal scroll, numbers counting up, text revealing line by line, or a marquee.
+- **Hover:** every card, image, link and button responds: the image zooms inside its frame, an underline draws, an arrow nudges, a fill rises.
+- **Feel:** smooth, calm and expensive. Use ease-out curves (e.g. `cubic-bezier(.16,1,.3,1)`), 400 to 900ms, and short distances of 20 to 40px. Nothing bouncy, and nothing that makes the visitor wait to read.
+- **Reduced motion:** always respected; show the finished state.
+- **Webflow-ready:** only use motion that can be rebuilt in Webflow (native Interactions first, then a code component or site custom code). Each option's label or note says how its motion will be built.
+
+**Check it before showing it.** Look at the prototype at desktop (1440px) and phone (about 390px) width; use the browser tools to take screenshots if you can. Then ask:
+- Would a senior designer at a top Webflow agency put this in their portfolio?
+- Does it look like this client, or could it be anyone's site?
+- Is there at least one moment that makes you stop?
+- Does it move?
+
+If any answer is no, push it further before showing it to the user.
 
 ## 3. Which tool first
 1. **Webflow MCP first.** Build natively in Webflow through the MCP: variables, classes, elements, native components with props, interactions.
@@ -76,7 +125,7 @@ The full detail for each step is in the playbooks: `new-clients/PLAYBOOK.md` (ph
 - Webflow breakpoints: tablet `max-width: 991px`, mobile landscape `767px`, mobile portrait `479px`. Default: stack to one column at tablet unless the section says otherwise.
 - Check nothing overflows at 360px wide, and no single word sits alone on the last line of intro text.
 - Every link and button has a hover state and a visible keyboard focus state.
-- Motion: reveal on scroll for content blocks, plus whatever the approved prototype does. Everything respects reduced motion (skip to the end or switch off).
+- Motion: reveal on scroll for content blocks, plus everything the approved prototype does (page load, signature moments, hovers; see 2d). Build all of it in Webflow, not just the reveals. Everything respects reduced motion (skip to the end or switch off).
 
 ## 8. Changing approved work
 - **Options before replacing.** When redesigning a section, keep the current version and offer about three alternatives side by side in the local prototype (localhost), not in Webflow. Only remove the original once the user picks.
